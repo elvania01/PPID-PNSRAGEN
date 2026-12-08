@@ -70,19 +70,19 @@ export default function LaporanBulananPage() {
       year: "numeric",
     }).format(new Date());
 
-    const savedTanggal = localStorage.getItem("tanggalKunjungan");
-    const kunjunganStr = localStorage.getItem("jumlahKunjungan");
-    let kunjunganNum: number;
+    // const savedTanggal = localStorage.getItem("tanggalKunjungan");
+    // const kunjunganStr = localStorage.getItem("jumlahKunjungan");
+    // let kunjunganNum: number;
 
-    if (savedTanggal !== hariIni) {
-      kunjunganNum = 1;
-      localStorage.setItem("tanggalKunjungan", hariIni);
-    } else {
-      kunjunganNum = kunjunganStr === null ? 1 : Number(kunjunganStr) + 1;
-    }
+    // if (savedTanggal !== hariIni) {
+    //   kunjunganNum = 1;
+    //   localStorage.setItem("tanggalKunjungan", hariIni);
+    // } else {
+    //   kunjunganNum = kunjunganStr === null ? 1 : Number(kunjunganStr) + 1;
+    // }
 
-    localStorage.setItem("jumlahKunjungan", String(kunjunganNum));
-    setJumlahKunjungan(kunjunganNum);
+    // localStorage.setItem("jumlahKunjungan", String(kunjunganNum));
+    // setJumlahKunjungan(kunjunganNum);
   }, []);
 
   return (
@@ -114,11 +114,11 @@ export default function LaporanBulananPage() {
               <span>📅</span>
               <span>{tanggalSekarang}</span>
             </div>
-            <span className="text-gray-300">|</span>
+            {/* <span className="text-gray-300">|</span>
             <div className="flex items-center gap-1.5">
               <span>📖</span>
               <span>Dibaca : {jumlahKunjungan !== null ? `${jumlahKunjungan} kali` : "..."}</span>
-            </div>
+            </div> */}
           </div>
 
           <p className="mb-6 text-[15px] font-medium text-slate-700"> Berikut Laporan Bulanan Kesekretariatan dan Kepaniteraan Tahun 2026 </p>

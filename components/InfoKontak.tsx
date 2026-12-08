@@ -14,13 +14,13 @@ const SERVICES: ServiceCard[] = [
     title: "Permohonan Informasi",
     description:
       "e-PPID ini dapat digunakan untuk mengajukan permintaan informasi sesuai dengan Undang-Undang Keterbukaan Informasi Publik.",
-    href: "/permohonan",
+    href: "/informasi-publik/formulir-permohonan",
   },
   {
     title: "Keberatan Informasi",
     description:
       "e-PPID ini dapat digunakan untuk mengajukan keberatan atas permohonan informasi yang tidak sesuai dengan ketentuan Undang-Undang Keterbukaan Informasi Publik.",
-    href: "/keberatan",
+    href: "/informasi-publik/formulir-keberatan",
   },
 ];
 

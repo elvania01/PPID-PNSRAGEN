@@ -2,7 +2,6 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { Fragment } from "react";
 import { useState, useRef, useEffect } from "react";
 import { ChevronDown, Menu, X } from "lucide-react";
 
@@ -41,14 +40,14 @@ const MENU: MenuItem[] = [
     children: [
       { label: "Daftar Informasi Publik", href: "/informasi-publik/daftar-informasi-publik" },
       { label: "Informasi Berkala", href: "/informasi-publik/informasi-berkala" },
-      { label: "Informasi Serta Merta", href: "/informasi-publik/informasi-serta-merta" },      
+      { label: "Informasi Serta Merta", href: "/informasi-publik/informasi-serta-merta" },
       { label: "Informasi Tersedia Setiap Saat", href: "/informasi-publik/informasi-tersedia" },
       { label: "Informasi yang Dikecualikan", href: "/informasi-publik/informasi-dikecualikan" },
       { label: "Prosedur Permohonan Informasi", href: "/informasi-publik/prosedur-permohonan" },
       { label: "Prosedur Keberatan Informasi", href: "/informasi-publik/keberatan-informasi" },
       { label: "Prosedur Sengketa Informasi", href: "/informasi-publik/sengketa-informasi" },
-      { label: "Formulir Permohonan Informasi", href: "https://drive.google.com/file/d/1ubO6qxu6qfbWLFGZYKPb2ru9ArJo0JGZ/view" },
-      { label: "Formulir Keberatan Informasi", href: "https://drive.google.com/file/d/1XmzL4UnA3TJgakB0Dynl5T_SSN48HKn1/view" },
+      { label: "Formulir Permohonan Informasi", href: "/informasi-publik/formulir-permohonan" },
+      { label: "Formulir Keberatan Informasi", href: "/informasi-publik/formulir-keberatan" },
     ],
   },
   {
@@ -63,7 +62,7 @@ const MENU: MenuItem[] = [
     ],
   },
   {
-    label: "Standar Pelayanan", 
+    label: "Standar Pelayanan",
     href: "/",
     children: [
       { label: "SOP Peringatan Dini dan Evakuasi", href: "/standar-pelayanan/SOP-peringatan-dini" },
@@ -94,8 +93,8 @@ export default function Navbar() {
 
   return (
     <header className="sticky top-0 z-50 w-full border-b border-slate-200/70 bg-[#EEF0FC]/90 backdrop-blur">
-      <nav className="mx-auto flex h-20 max-w-7xl items-center justify-between px-6">
-        <Link href="/" className="flex items-center gap-3">
+      <nav className="mx-auto flex h-20 max-w-7xl items-center justify-between gap-6 px-6">
+        <Link href="/" className="flex shrink-0 items-center gap-3">
           <Image
             src="/logo-pnsrg.png"
             alt="Logo PPID Pengadilan Negeri Sragen"
@@ -113,35 +112,35 @@ export default function Navbar() {
           </span>
         </Link>
 
-        <ul className="hidden items-center gap-8 md:flex" ref={dropdownRef}>
+        <ul className="hidden flex-1 items-center justify-center gap-8 md:flex" ref={dropdownRef}>
           {MENU.map((item) => (
             <li
               key={item.label}
-              className="relative py-6" 
+              className="relative py-6"
               onMouseEnter={() => item.children && setOpenDropdown(item.label)}
-              onMouseLeave={() => item.children && setOpenDropdown(null)}
-            >
-              <div 
-                className="flex items-center gap-1 cursor-pointer"
-                onClick={() => item.children && setOpenDropdown(openDropdown === item.label ? null : item.label)}
-              >
+              onMouseLeave={() => item.children && setOpenDropdown(null)} >
+              <div
+                className="flex cursor-pointer items-center gap-1"
+                onClick={() => item.children && setOpenDropdown(openDropdown === item.label ? null : item.label)} >
                 <Link
                   href={item.href}
-                  className="text-[15px] font-medium text-slate-700 transition-colors hover:text-slate-950"
-                >
+                  className="whitespace-nowrap text-[15px] font-medium text-slate-700 transition-colors hover:text-slate-950" >
                   {item.label}
                 </Link>
-                {item.children && <ChevronDown className={`h-4 w-4 transition-transform ${openDropdown === item.label ? 'rotate-180' : ''}`} />}
+                {item.children && (
+                  <ChevronDown
+                    className={`h-4 w-4 transition-transform ${openDropdown === item.label ? "rotate-180" : ""}`} />
+                )}
               </div>
 
               {item.children && openDropdown === item.label && (
-                <ul className="absolute left-0 top-full z-50 w-72 overflow-y-auto rounded-xl border border-slate-200 bg-white py-2 shadow-xl max-h-[70vh]">
+                <ul className="absolute left-0 top-full z-50 max-h-[70vh] w-72 overflow-y-auto rounded-xl border border-slate-200 bg-white py-2 shadow-xl">
                   {item.children.map((child) => (
                     <li key={child.label}>
                       <Link
                         href={child.href}
                         className="block px-4 py-2.5 text-sm leading-5 text-slate-600 transition hover:bg-[#EEF0FC] hover:text-slate-900"
-                        onClick={() => setOpenDropdown(null)} 
+                        onClick={() => setOpenDropdown(null)}
                       >
                         {child.label}
                       </Link>
@@ -153,37 +152,45 @@ export default function Navbar() {
           ))}
         </ul>
 
-        <button
-          className="md:hidden"
-          aria-label="Buka menu"
-          onClick={() => setOpenMobile((v) => !v)}
-        >
-          {openMobile ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
-        </button>
+        <div className="flex shrink-0 items-center gap-3">
+          <Link
+            href="/login"
+            className="hidden items-center gap-2 rounded-full bg-blue-700 px-4 py-2 text-sm font-medium text-white shadow-md transition-colors hover:bg-blue-800 md:flex" >
+            <span>Login</span>
+          </Link>
+
+          <button
+            className="md:hidden"
+            aria-label="Buka menu"
+            onClick={() => setOpenMobile((v) => !v)} >
+            {openMobile ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
+          </button>
+        </div>
       </nav>
 
       {openMobile && (
-        <div className="border-t border-slate-200 bg-white px-6 py-4 md:hidden max-h-[80vh] overflow-y-auto">
+        <div className="max-h-[80vh] overflow-y-auto border-t border-slate-200 bg-white px-6 py-4 md:hidden">
           {MENU.map((item) => (
             <div key={item.label} className="border-b border-slate-100 py-2 last:border-none">
-              <div 
-                className="flex items-center justify-between cursor-pointer"
-                onClick={() => item.children && setOpenDropdown(openDropdown === item.label ? null : item.label)}
-              >
+              <div
+                className="flex cursor-pointer items-center justify-between"
+                onClick={() => item.children && setOpenDropdown(openDropdown === item.label ? null : item.label)} >
                 <Link href={item.href} className="block font-medium text-slate-800">
                   {item.label}
                 </Link>
-                {item.children && <ChevronDown className={`h-4 w-4 transition-transform ${openDropdown === item.label ? 'rotate-180' : ''}`} />}
+                {item.children && (
+                  <ChevronDown
+                    className={`h-4 w-4 transition-transform ${openDropdown === item.label ? "rotate-180" : ""}`} /> )}
               </div>
-              
+
               {item.children && openDropdown === item.label && (
-                <div className="mt-2 ml-3 flex flex-col gap-2 pb-2">
+                <div className="ml-3 mt-2 flex flex-col gap-2 pb-2">
                   {item.children.map((child) => (
                     <Link
                       key={child.label}
                       href={child.href}
                       className="text-sm text-slate-500 hover:text-slate-800"
-                      onClick={() => setOpenMobile(false)} 
+                      onClick={() => setOpenMobile(false)}
                     >
                       {child.label}
                     </Link>
@@ -192,6 +199,13 @@ export default function Navbar() {
               )}
             </div>
           ))}
+
+          <Link
+            href="/login"
+            className="mt-4 flex items-center justify-center gap-2 rounded-full bg-blue-700 px-4 py-2 text-sm font-medium text-white shadow-md transition-colors hover:bg-blue-800"
+            onClick={() => setOpenMobile(false)} >
+            <span>Login</span>
+          </Link>
         </div>
       )}
     </header>

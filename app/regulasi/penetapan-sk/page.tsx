@@ -20,19 +20,19 @@ export default function PenetapanSKDIPPage() {
       year: "numeric",
     }).format(new Date());
 
-    const savedTanggal = localStorage.getItem("tanggalKunjungan");
-    const kunjunganStr = localStorage.getItem("jumlahKunjungan");
-    let kunjunganNum: number;
+    // const savedTanggal = localStorage.getItem("tanggalKunjungan");
+    // const kunjunganStr = localStorage.getItem("jumlahKunjungan");
+    // let kunjunganNum: number;
 
-    if (savedTanggal !== hariIni) {
-      kunjunganNum = 1;
-      localStorage.setItem("tanggalKunjungan", hariIni);
-    } else {
-      if (kunjunganStr === null) { kunjunganNum = 1;} 
-      else {kunjunganNum = Number(kunjunganStr) + 1;}}
+    // if (savedTanggal !== hariIni) {
+    //   kunjunganNum = 1;
+    //   localStorage.setItem("tanggalKunjungan", hariIni);
+    // } else {
+    //   if (kunjunganStr === null) { kunjunganNum = 1;} 
+    //   else {kunjunganNum = Number(kunjunganStr) + 1;}}
       
-    localStorage.setItem("jumlahKunjungan", String(kunjunganNum));
-    setJumlahKynjungan(kunjunganNum);
+    // localStorage.setItem("jumlahKunjungan", String(kunjunganNum));
+    // setJumlahKynjungan(kunjunganNum);
   }, []);
 
   const dokumen = [
@@ -61,15 +61,15 @@ export default function PenetapanSKDIPPage() {
       <section className="mx-auto max-w-7xl px-6 py-10">
         <div className="rounded border border-gray-200 bg-white p-8 shadow-sm">
           <div className="mb-6 flex flex-wrap items-center gap-4 border-b border-gray-100 pb-4 text-sm text-slate-600">
-            <div className="flex items-center gap-1.5">
+          <div className="flex items-center gap-1.5">
               <span>📅</span>
               <span>{tanggalSekarang}</span>
             </div>
-            <span className="text-gray-300">|</span>
+            {/* <span className="text-gray-300">|</span>
             <div className="flex items-center gap-1.5">
               <span>📖</span>
               <span>Dibaca : {jumlahKunjungan !== null ? `${jumlahKunjungan} kali` : "..."}</span>
-            </div>
+            </div> */}
           </div>
 
           <p className="mb-6 text-[15px] text-slate-700"> Penetapan SK DIP tahun 2026 </p>

@@ -50,19 +50,19 @@ export default function PenetapanSKDIPPage() {
       year: "numeric",
     }).format(new Date());
 
-    const savedTanggal = localStorage.getItem("tanggalKunjungan");
-    const kunjunganStr = localStorage.getItem("jumlahKunjungan");
-    let kunjunganNum: number;
+    // const savedTanggal = localStorage.getItem("tanggalKunjungan");
+    // const kunjunganStr = localStorage.getItem("jumlahKunjungan");
+    // let kunjunganNum: number;
 
-    if (savedTanggal !== hariIni) {
-      kunjunganNum = 1;
-      localStorage.setItem("tanggalKunjungan", hariIni);
-    } else {
-      if (kunjunganStr === null) { kunjunganNum = 1;} 
-      else {kunjunganNum = Number(kunjunganStr) + 1;}}
+    // if (savedTanggal !== hariIni) {
+    //   kunjunganNum = 1;
+    //   localStorage.setItem("tanggalKunjungan", hariIni);
+    // } else {
+    //   if (kunjunganStr === null) { kunjunganNum = 1;} 
+    //   else {kunjunganNum = Number(kunjunganStr) + 1;}}
       
-    localStorage.setItem("jumlahKunjungan", String(kunjunganNum));
-    setJumlahKynjungan(kunjunganNum);
+    // localStorage.setItem("jumlahKunjungan", String(kunjunganNum));
+    // setJumlahKynjungan(kunjunganNum);
   }, []);
 
   const [zoom, setZoom] = useState(100);
@@ -111,10 +111,10 @@ export default function PenetapanSKDIPPage() {
               {( <div className="flex flex-wrap items-center gap-2 border-b border-gray-200 bg-white px-3 py-2 text-xs text-slate-600">
                   <span>📅</span>
                   <span>{tanggalSekarang}</span>
-                  <span className="text-gray-300">|</span>
+                  {/* <span className="text-gray-300">|</span>
                   <span className="text-gray-300">|</span>
                   <span>📄</span>
-                  <span>Dibaca: {jumlahKunjungan !== null ? `${jumlahKunjungan} kali` : "..."}</span>
+                  <span>Dibaca: {jumlahKunjungan !== null ? `${jumlahKunjungan} kali` : "..."}</span> */}
                 </div> )}
 
               <div className="border-b border-gray-300 bg-[#dbeafe] px-4 py-3 text-[13px] leading-relaxed text-[#1e40af]">

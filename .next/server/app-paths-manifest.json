@@ -1,6 +1,0 @@
-{
-  "/page": "app/page.js",
-  "/profil/struktur-ppid/page": "app/profil/struktur-ppid/page.js",
-  "/profil/profil-singkat/page": "app/profil/profil-singkat/page.js",
-  "/icon.png/route": "app/icon.png/route.js"
-}

@@ -1,0 +1,48 @@
+[
+  { "label": "Beranda", "href": "/" },
+  {
+    "label": "Profile",
+    "href": "/",
+    "children": [
+      { "label": "Profile Singkat", "href": "/profil/profil-singkat" },
+      { "label": "Struktur PPID", "href": "/profil/struktur-ppid" },
+      { "label": "Tugas Fungsi & Wewenang PPID", "href": "/profil/tugas-wewenang" },
+      { "label": "Visi & Misi", "href": "/profil/visi-misi" }
+    ]
+  },
+  {
+    "label": "Regulasi",
+    "href": "/",
+    "children": [
+      { "label": "Penetapan SK DIP", "href": "/regulasi/penetapan-sk" },
+      { "label": "Regulasi Badan Publik", "href": "/regulasi/regulasi-badan-publik" }
+    ]
+  },
+  {
+    "label": "Informasi Publik",
+    "href": "/",
+    "children": [
+      { "label": "Informasi Berkala", "href": "/informasi-publik/informasi-berkala" },
+      { "label": "Informasi Serta Merta", "href": "/informasi-publik/informasi-serta-merta" },
+      { "label": "Informasi Setiap Saat", "href": "/informasi-publik/informasi-setiap-saat" }
+    ]
+  },
+  {
+    "label": "Layanan PPID",
+    "href": "/",
+    "children": [
+      { "label": "Alur Permohonan Informasi", "href": "/layanan-ppid/alur-permohonan-informasi" },
+      { "label": "Alur Keberatan Informasi", "href": "/layanan-ppid/alur-keberatan-informasi" },
+      { "label": "Alur Sengketa Informasi", "href": "/layanan-ppid/alur-sengketa-informasi" }
+    ]
+  },
+  {
+    "id": "profile",
+    "label": "Profile",
+    "href": "/",
+    "children": [
+      { "id": "profile-singkat", "label": "Profile Singkat", "href": "/profil/profil-singkat" },
+      { "id": "struktur-ppid", "label": "Struktur PPID", "href": "/profil/struktur-ppid" }
+    ]
+  }
+]
